@@ -16,7 +16,7 @@ public struct QubitNodeComponent: Component, Codable, Sendable {
 public final class QubitSpringMotionSystem: System {
     private static let query = EntityQuery(where: .has(QubitNodeComponent.self))
 
-    public required init(scene: Scene) {}
+    public required init(scene: RealityKit.Scene) {}
 
     public func update(context: SceneUpdateContext) {
         let dt = Float(context.deltaTime)

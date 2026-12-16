@@ -88,7 +88,7 @@ public struct SpatialChainSegment: Equatable, Sendable, Identifiable {
 }
 
 /// Critically / under-damped 3D harmonic spring state for tactile spatial pinch & gaze hover motion.
-public struct SpatialSpringState: Equatable, Sendable {
+public struct SpatialSpringState: Codable, Equatable, Sendable {
     public var currentScale: Float
     public var velocity: Float
     public var targetScale: Float

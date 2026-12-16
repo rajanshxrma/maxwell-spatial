@@ -9,7 +9,7 @@ struct MaxwellSpatialApp: App {
         QubitSpringMotionSystem.registerSystem()
     }
 
-    var body: some Scene {
+    var body: some SwiftUI.Scene {
         WindowGroup {
             SpatialSurfaceCodeVolumeView()
         }
