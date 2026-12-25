@@ -22,3 +22,5 @@ xcodebuild -project MaxwellSpatial.xcodeproj \
   -destination 'generic/platform=visionOS' \
   CODE_SIGNING_ALLOWED=NO build
 ```
+
+If this helped you, starring the repo is the easiest way to help others find it.
