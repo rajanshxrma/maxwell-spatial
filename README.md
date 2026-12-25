@@ -1,6 +1,6 @@
 # maxwell-spatial
 
-Interactive visionOS volumetric Companion for [maxwell](https://github.com/rajanshxrma/maxwell) built with Swift 6, SwiftUI, RealityKit, and Metal. Renders a 3D rotated `d = 3` surface-code quantum memory lattice (9 data qubits and 24 space-time syndrome detectors across 3 rounds) inside a floating volumetric window so you can pinch physical qubits to inject `X`, `Z`, or correlated `Y` faults and compare minimum-weight matching against neural syndrome scoring in real time.
+Interactive visionOS volumetric Companion for [maxwell](https://github.com/rajanshxrma/maxwell) built with Swift 6, SwiftUI, RealityKit, and Metal. Renders a 3D rotated `d = 3` surface-code quantum memory lattice (9 data qubits and 24 space-time syndrome detectors across 3 rounds) inside a floating volumetric window so you can pinch physical qubits to inject `X`, `Z`, or correlated `Y` faults and compare a greedy nearest-pair matching against a hand-tuned syndrome score in real time.
 
 ## Architecture
 
