@@ -91,7 +91,7 @@ public struct SurfaceCodeLatticeGeometry: Sendable {
     }
 }
 
-/// Actor-isolated spatial decoder so syndrome matching and neural attention scoring run off the 90 Hz RealityKit render loop.
+/// Actor-isolated spatial decoder so syndrome matching and syndrome scoring run off the 90 Hz RealityKit render loop.
 public actor SpatialDecoderActor {
     private let accelerator = MetalSyndromeAccelerator()
 
@@ -105,7 +105,7 @@ public actor SpatialDecoderActor {
         let detectors = SurfaceCodeLatticeGeometry.evaluateDetectors(qubits: qubits, rounds: 3)
         let active = detectors.filter(\.triggered)
 
-        // Pairwise minimum-weight 3D Euclidean/Manhattan graph matching within same stabilizer basis
+        // Greedy nearest-pair matching by 3D Euclidean distance within same stabilizer basis
         let chains = Self.matchTriggeredDetectors(active)
 
         // Ground-truth / matching logical Z_L observable spans left-to-right boundary (qubits 0, 1, 2)
@@ -116,7 +116,7 @@ public actor SpatialDecoderActor {
         let positions = detectors.map(\.position)
         let (attentionEnergy, usedMetal) = accelerator.scoreCorrelatedSyndrome(mask: mask, positions: positions)
 
-        // Calibrated neural head sensitive to correlated Y faults (simultaneous X + Z plaquette excitations)
+        // Hand-tuned score sensitive to correlated Y faults (simultaneous X + Z plaquette excitations)
         let hasCorrelatedBasis = active.contains(where: { $0.basis == .zBasis }) && active.contains(where: { $0.basis == .xBasis })
         let logit = attentionEnergy + (mwpmFlip ? 1.15 : -1.05) + (hasCorrelatedBasis ? 0.55 : 0.0)
         let prob = 1.0 / (1.0 + exp(-logit))
